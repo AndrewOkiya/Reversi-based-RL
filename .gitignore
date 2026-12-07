@@ -17,6 +17,7 @@ __pycache__/
 .venv/
 
 # Local training artifacts and model weights
+/Reversi/data/
 logs/
 checkpoints/
 *.h5
@@ -24,6 +25,7 @@ checkpoints/
 events.out.tfevents.*
 
 # Local configuration and archives
+/Reversi/src/config.py
 .env
 .env.*
 *.crt

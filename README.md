@@ -8,7 +8,23 @@ The work grew out of the Reversi labs and optional online leaderboard associated
 
 ## Repository structure
 
-This repository presents a technical retrospective in `README.md`. The historical source snapshots, training artifacts, and course materials are part of the local project archive.
+The files under [`Reversi/`](Reversi) are copied byte for byte from the saved 2023 project directory and retain their original relative paths. That directory contains the Python code I worked on in 2023, including the upstream code it builds on.
+
+| From the 2023 archive | Role |
+| --- | --- |
+| `Reversi/src/__init__.py` | Original Python package marker |
+| `Reversi/src/main.py`, `coach.py`, `referee.py`, and `test.py` in the same directory | Historical command-line entry point, training coordinator, match referee, and a manual checkpoint experiment |
+| `Reversi/src/games/` | Game and player interfaces, board rules, compact network, and players |
+| `Reversi/src/lib/` | MCTS and utility functions |
+| [`Reversi/LICENSE`](Reversi/LICENSE) | The upstream MIT license text as it appears in the 2023 project directory |
+
+| Added for this repository | Role |
+| --- | --- |
+| `README.md` | Project history, source attribution, and the scope of the archive |
+| `.gitignore` | Rules for ignoring local models, logs, build outputs, and editor files |
+| `.gitattributes` | Preserves the original bytes and line endings of files in `Reversi/` when Git checks them out |
+
+The original `Reversi/src/config.py` remains in the local archive because it contains machine-specific paths and a Botzone test endpoint. The Botzone entry point and packaging scripts, web demo, upstream tutorial and README, checkpoints, logs, editor files, C sources, and APS105 course materials also remain in the local archive.
 
 ## Classical search-based player
 
@@ -32,7 +48,7 @@ The later model takes an 8×8 board and seven additional features covering corne
 
 The historical C player builds with a C compiler. Its original test harness used a course-supplied comparison library. The Python code uses NumPy and TensorFlow/Keras, writes HDF5 weight files, and records training events through TensorBoard. The 2023 profiler traces record GPU execution.
 
-The archive lacks a complete dependency list for the original Python environment. A later local check loaded the archived weights on CPU with TensorFlow 2.16 and legacy Keras. Temporary compatibility changes were needed to run a short self-play, training, and model evaluation cycle. The C value-network player was also rebuilt and checked on the standard opening. Reproducing these checks requires the archived implementations and checkpoints.
+The original Python entry points live in `Reversi/src/main.py`. Running them requires the original local configuration, a matching HDF5 checkpoint for the RL player, and compatible NumPy and TensorFlow/Keras versions. The archive preserves the original NumPy aliases and an unfinished prediction-timing statement, both of which surfaced as errors in modern runtime checks. The 2023 source is provided for inspection as a historical snapshot. A separate local audit loaded the archived weights and rebuilt the C value-network player for a standard-opening check.
 
 ## Results and limitations
 
@@ -40,4 +56,6 @@ I completed the path from self-play and local neural network training to embeddi
 
 ## Third-party code and acknowledgments
 
-The Python training and search framework was adapted from the Reversi project by im0qianqian. Its board logic credits Eric P. Nichols. The early C evaluator uses the same square-weight table and coefficients as Kartik Kukreja’s published Othello evaluator. The later bitboard versions retain that table and adjust the coefficients. The APS105 teaching staff supplied the lab interface and comparison players. I also used a language model to help understand existing code and troubleshoot the training environment. [Python upstream](https://github.com/im0qianqian/Reversi-based-RL) · [Published Othello evaluator](https://github.com/kartikkukreja/blog-codes/blob/master/src/Heuristic%20Function%20for%20Reversi%20%28Othello%29.cpp)
+The Python training and search framework was adapted from the Reversi project by im0qianqian. The upstream revision is `ef3723f`. Its MIT notice, including the Airyland copyright line, is preserved in `Reversi/LICENSE`. The board logic retains its attribution to Eric P. Nichols. [Python upstream at the archived revision](https://github.com/im0qianqian/Reversi-based-RL/tree/ef3723ffa26210bf04f19ffb72e5b9a43e54c448) · [Historical fork](https://github.com/AndrewOkiya/Reversi-based-RL)
+
+The early C evaluator uses the same square-weight table and coefficients as Kartik Kukreja’s published Othello evaluator. The later bitboard versions retain that table and adjust the coefficients. The APS105 teaching staff supplied the lab interface and comparison players. I also used a language model to help understand existing code and troubleshoot the training environment. [Published Othello evaluator](https://github.com/kartikkukreja/blog-codes/blob/master/src/Heuristic%20Function%20for%20Reversi%20%28Othello%29.cpp)

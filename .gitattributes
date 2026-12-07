@@ -1,0 +1,2 @@
+# Preserve archived file bytes, including the original line endings.
+/Reversi/** -text
