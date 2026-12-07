@@ -1,6 +1,6 @@
 # Reversi AI
 
-I developed this project in March and April 2023, during my first year at the University of Toronto. I built and optimized a C search player, adapted a Python reinforcement-learning project to train a compact policy–value network, and embedded the trained value network in the C search engine.
+I developed this project in March and April 2023, during my first year at the University of Toronto. I built and optimized a C search player, designed and trained a compact policy–value network using an adapted Python self-play framework, and embedded the trained value network in the C search engine.
 
 ## Project background
 
@@ -18,14 +18,14 @@ The handcrafted evaluation combines disc count, corner ownership, occupancy near
 
 ## Machine learning-based player
 
-I adapted an existing Python Reversi reinforcement-learning project. My changes included a smaller network, additional position features, and the plumbing to pass those features through the game, search, and training code.
+I adapted the game, search, and training framework from an existing Python Reversi project. I designed the compact network and extended the framework to carry position features through search and training.
 
 The later model takes an 8×8 board and seven additional features covering corner occupancy, squares adjacent to empty corners, frontier discs, disc count, mobility, the player to move, and move number. A single-channel 3×3 convolution is added to the board representation after a ReLU activation. The result is flattened and concatenated with the features, then passed through a five-unit hidden layer. The model has 761 trainable parameters and two outputs, a 65-action policy including pass and a scalar position value.
 
 ## Training and deployment pipeline
 
 1. **Generate experience.** The adapted Python player uses the network to guide Monte Carlo tree search. Self-play produces a policy target from visit counts and a value target from the game result. Rotations and reflections augment each position and its policy.
-2. **Train and evaluate.** TensorFlow/Keras fits the policy and value heads. The training loop saves candidate weights and plays the candidate against the incumbent, swapping colors during the comparison. The configuration uses a 60% candidate win threshold on decisive games for promotion.
+2. **Train and evaluate.** I trained the compact model on locally generated self-play data. The deployed checkpoint contains weights from my own training runs. TensorFlow/Keras fits the policy and value heads, and the training loop saves candidate weights and plays the candidate against the incumbent, swapping colors during the comparison. The configuration uses a 60% candidate win threshold on decisive games for promotion.
 3. **Deploy the value network in C.** I embedded the learned convolution, shared dense layer, and value head as C arrays, then used the resulting score to evaluate leaves in the Minimax search. All 371 embedded parameters match the corresponding tensors in the surviving `best.h5` checkpoint to rounding precision. The C implementation uses an adapted forward pass and keeps the existing alpha–beta search.
 
 ## Dependencies and usage
