@@ -16,15 +16,17 @@ The files under [`Reversi/`](Reversi) are copied byte for byte from the saved 20
 | `Reversi/src/main.py`, `coach.py`, `referee.py`, and `test.py` in the same directory | Historical command-line entry point, training coordinator, match referee, and a manual checkpoint experiment |
 | `Reversi/src/games/` | Game and player interfaces, board rules, compact network, and players |
 | `Reversi/src/lib/` | MCTS and utility functions |
+| [`Reversi/data/best.h5`](Reversi/data/best.h5) | Original self-play checkpoint used for the C deployment experiment |
 | [`Reversi/LICENSE`](Reversi/LICENSE) | The upstream MIT license text as it appears in the 2023 project directory |
 
 | Added for this repository | Role |
 | --- | --- |
 | `README.md` | Project history, source attribution, and the scope of the archive |
+| [`TRAINING_SUMMARY.md`](TRAINING_SUMMARY.md) | Scalar loss summary extracted from the 2023 TensorBoard event files |
 | `.gitignore` | Rules for ignoring local models, logs, build outputs, and editor files |
 | `.gitattributes` | Preserves the original bytes and line endings of files in `Reversi/` when Git checks them out |
 
-The original `Reversi/src/config.py` remains in the local archive because it contains machine-specific paths and a Botzone test endpoint. The Botzone entry point and packaging scripts, web demo, upstream tutorial and README, checkpoints, logs, editor files, C sources, and APS105 course materials also remain in the local archive.
+The original `Reversi/src/config.py` remains in the local archive because it contains machine-specific paths and a Botzone test endpoint. The Botzone entry point and packaging scripts, web demo, upstream tutorial and README, other checkpoints, raw logs, editor files, C sources, and APS105 course materials also remain in the local archive.
 
 ## Classical search-based player
 
@@ -52,7 +54,7 @@ The original Python entry points live in `Reversi/src/main.py`. Running them req
 
 ## Results and limitations
 
-I completed the path from self-play and local neural network training to embedding learned weights in a C player. The archived logs document several short training runs. Compute time and the available training data limited how far I could train and compare the models. In my recollection of the original experiments, the heuristic player remained stronger. The surviving training traces and checkpoints establish that the pipeline ran. A quantitative comparison would require a controlled match series.
+I completed the path from self-play and local neural network training to embedding learned weights in a C player. The [extracted training summary](TRAINING_SUMMARY.md) documents 74 epoch-level loss entries across 17 archived event files. Compute time and the available training data limited how far I could train and compare the models. In my recollection of the original experiments, the heuristic player remained stronger. A quantitative comparison would require a controlled match series.
 
 ## Third-party code and acknowledgments
 
