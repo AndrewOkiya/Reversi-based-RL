@@ -1,0 +1,31 @@
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# C and Python build outputs
+build/
+output/
+*.exe
+*.obj
+*.o
+*.a
+*.pdb
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local training artifacts and model weights
+logs/
+checkpoints/
+*.h5
+*.examples
+events.out.tfevents.*
+
+# Local configuration and archives
+.env
+.env.*
+*.crt
+*.key
+*.zip
