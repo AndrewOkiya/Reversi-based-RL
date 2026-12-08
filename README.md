@@ -67,7 +67,7 @@ The later model takes an 8×8 board and seven additional features covering corne
 
 The historical C player builds with a C compiler. Its original test harness used a course-supplied comparison library. The Python code uses NumPy and TensorFlow/Keras, writes HDF5 weight files, and records training events through TensorBoard. The 2023 profiler traces record GPU execution.
 
-The original Python entry points live in `Reversi/src/main.py`. Running them requires the original local configuration, a matching HDF5 checkpoint for the RL player, and compatible NumPy and TensorFlow/Keras versions. The archive preserves the original NumPy aliases and an unfinished prediction-timing statement, both of which surfaced as errors in modern runtime checks. The 2023 source is provided for inspection as a historical snapshot. A separate local audit loaded the archived weights and rebuilt the C value-network player for a standard-opening check.
+The original Python entry points live in `Reversi/src/main.py`. Running them requires the original local configuration, a matching HDF5 checkpoint for the RL player, and compatible NumPy and TensorFlow/Keras versions. The 2023 source is provided for inspection as a historical snapshot. A separate local audit loaded the archived weights and rebuilt the C value-network player for a standard-opening check.
 
 ## Results and limitations
 
